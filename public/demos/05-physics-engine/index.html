@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>物理引擎模拟 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>⚙️ 物理引擎模拟器</h1>
+            <p>布料模拟、弹簧系统、约束求解</p>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="physicsCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="cloth">布料</button>
+                <button id="rope">绳索</button>
+                <button id="chain">链条</button>
+                <button id="softBody">软体</button>
+            </div>
+            
+            <div class="control-group">
+                <label>重力: <span id="gravityValue">0.5</span></label>
+                <input type="range" id="gravity" min="0" max="2" step="0.1" value="0.5" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>刚度: <span id="stiffnessValue">0.8</span></label>
+                <input type="range" id="stiffness" min="0.1" max="1" step="0.1" value="0.8" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="showStructure" checked> 显示结构
+                </label>
+                <label style="margin-left: 1rem;">
+                    <input type="checkbox" id="tear"> 可撕裂
+                </label>
+            </div>
+
+            <div class="control-group">
+                <button id="reset">重置</button>
+                <button id="cut">切割模式</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./physics-engine.js"></script>
+</body>
+</html>

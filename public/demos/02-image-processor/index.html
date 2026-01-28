@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图像处理工具 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>🖼️ 图像处理工具</h1>
+            <p>像素级操作和滤镜效果演示</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>选择图片:</label>
+                <input type="file" id="imageUpload" accept="image/*">
+                <button id="loadSample">加载示例图片</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="imageCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <h3 style="margin-bottom: 1rem;">滤镜效果</h3>
+            <div class="control-group">
+                <button id="original">原图</button>
+                <button id="grayscale">灰度</button>
+                <button id="sepia">怀旧</button>
+                <button id="invert">反色</button>
+                <button id="blur">模糊</button>
+                <button id="sharpen">锐化</button>
+                <button id="edge">边缘检测</button>
+                <button id="pixelate">像素化</button>
+            </div>
+            
+            <div class="control-group">
+                <label>亮度: <span id="brightnessValue">0</span></label>
+                <input type="range" id="brightness" min="-100" max="100" value="0" style="width: 100%;">
+            </div>
+            
+            <div class="control-group">
+                <label>对比度: <span id="contrastValue">0</span></label>
+                <input type="range" id="contrast" min="-100" max="100" value="0" style="width: 100%;">
+            </div>
+
+            <div class="control-group">
+                <button id="download">下载图片</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./image-processor.js"></script>
+</body>
+</html>

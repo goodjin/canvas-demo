@@ -1,0 +1,790 @@
+/**
+ * 统一 UI 组件库样式
+ * 用于所有 Canvas/SVG/WebGL Demos
+ */
+
+/* ============================================
+   性能监控面板
+   ============================================ */
+.performance-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    color: #00ff00;
+    padding: 15px;
+    border-radius: 10px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    min-width: 200px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    z-index: 9999;
+    transition: all 0.3s ease;
+}
+
+.performance-panel.collapsed {
+    width: 60px;
+    height: 60px;
+    padding: 10px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.performance-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+}
+
+.performance-panel-title {
+    font-weight: bold;
+    color: #00ff00;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.performance-panel-toggle {
+    background: none;
+    border: none;
+    color: #00ff00;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 0;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.performance-panel-toggle:hover {
+    opacity: 1;
+}
+
+.performance-stat {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+    padding: 4px 0;
+}
+
+.performance-stat-label {
+    color: #888;
+    font-size: 12px;
+}
+
+.performance-stat-value {
+    color: #00ff00;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.performance-stat-value.warning {
+    color: #ffaa00;
+}
+
+.performance-stat-value.critical {
+    color: #ff4444;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0.5; }
+}
+
+/* FPS 图表 */
+.performance-chart {
+    width: 100%;
+    height: 40px;
+    margin-top: 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.performance-chart canvas {
+    width: 100%;
+    height: 100%;
+}
+
+/* ============================================
+   控制面板
+   ============================================ */
+.control-panel {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    max-width: 350px;
+    z-index: 9998;
+    transition: all 0.3s ease;
+}
+
+.control-panel.collapsed {
+    width: 60px;
+    height: 60px;
+    padding: 10px;
+    overflow: hidden;
+}
+
+.control-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #667eea;
+}
+
+.control-panel-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+.control-panel-toggle {
+    background: none;
+    border: none;
+    color: #667eea;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 0;
+    transition: transform 0.2s;
+}
+
+.control-panel-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* ============================================
+   控制组件
+   ============================================ */
+.ui-control-group {
+    margin-bottom: 15px;
+}
+
+.ui-control-group:last-child {
+    margin-bottom: 0;
+}
+
+.ui-control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #555;
+    font-weight: 600;
+}
+
+.ui-control-value {
+    color: #667eea;
+    font-weight: bold;
+    font-family: monospace;
+    font-size: 13px;
+}
+
+/* 滑块样式 */
+.ui-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #e0e0e0 0%, #667eea 100%);
+    outline: none;
+    transition: all 0.2s;
+    -webkit-appearance: none;
+}
+
+.ui-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+    transition: all 0.2s;
+}
+
+.ui-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
+}
+
+.ui-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #667eea;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+    transition: all 0.2s;
+}
+
+.ui-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.6);
+}
+
+/* 按钮组 */
+.ui-button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ui-button {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.ui-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+}
+
+.ui-button:active {
+    transform: translateY(0);
+}
+
+.ui-button.secondary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.ui-button.success {
+    background: linear-gradient(135deg, #6bcf7f 0%, #4facfe 100%);
+}
+
+.ui-button.danger {
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+}
+
+.ui-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* 小按钮 */
+.ui-button-small {
+    padding: 6px 12px;
+    font-size: 12px;
+}
+
+/* ============================================
+   统计信息卡片
+   ============================================ */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.stat-card-value {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    font-family: monospace;
+}
+
+.stat-card-label {
+    font-size: 11px;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   工具提示 Tooltip
+   ============================================ */
+.ui-tooltip {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+    z-index: 10000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.ui-tooltip.show {
+    opacity: 1;
+}
+
+.ui-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: rgba(0, 0, 0, 0.9);
+}
+
+/* ============================================
+   帮助按钮
+   ============================================ */
+.help-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s;
+    z-index: 9997;
+}
+
+.help-button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+/* ============================================
+   导航栏
+   ============================================ */
+.ui-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+    z-index: 9996;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ui-navbar-brand {
+    font-size: 20px;
+    font-weight: bold;
+    color: #667eea;
+    text-decoration: none;
+}
+
+.ui-navbar-links {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.ui-navbar-link {
+    color: #555;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.ui-navbar-link:hover {
+    color: #667eea;
+}
+
+/* ============================================
+   代码查看器
+   ============================================ */
+.code-viewer {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 900px;
+    max-height: 80vh;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    z-index: 10001;
+    display: none;
+}
+
+.code-viewer.show {
+    display: block;
+}
+
+.code-viewer-header {
+    background: #2d2d2d;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.code-viewer-title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.code-viewer-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    transition: opacity 0.2s;
+}
+
+.code-viewer-close:hover {
+    opacity: 0.7;
+}
+
+.code-viewer-content {
+    max-height: calc(80vh - 120px);
+    overflow: auto;
+    padding: 20px;
+    background: #f5f5f5;
+}
+
+.code-viewer-actions {
+    padding: 15px 20px;
+    background: #f9f9f9;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+pre {
+    margin: 0;
+    padding: 15px;
+    background: #2d2d2d;
+    color: #f8f8f2;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ============================================
+   遮罩层
+   ============================================ */
+.ui-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    display: none;
+}
+
+.ui-overlay.show {
+    display: block;
+}
+
+/* ============================================
+   移动端提示
+   ============================================ */
+.mobile-hint {
+    position: fixed;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    font-size: 12px;
+    z-index: 9995;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.mobile-hint button {
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+}
+
+body.is-mobile .demo-container canvas {
+    touch-action: none;
+}
+
+/* ============================================
+   响应式设计
+   ============================================ */
+@media (max-width: 768px) {
+    .performance-panel {
+        top: 10px;
+        right: 10px;
+        font-size: 12px;
+        padding: 10px;
+        min-width: 150px;
+    }
+
+    .control-panel {
+        bottom: 10px;
+        left: 10px;
+        max-width: calc(100% - 20px);
+    }
+
+    .ui-navbar {
+        padding: 10px 15px;
+    }
+
+    .code-viewer {
+        width: 95%;
+        max-height: 90vh;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .fade-in,
+    .slide-in-right {
+        animation: none !important;
+    }
+}
+
+/* ============================================
+   动画效果
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+.slide-in-right {
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* ============================================
+   补充：与 ui-components.js 对齐的类名
+   ============================================ */
+.performance-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.performance-panel-title {
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #4facfe;
+}
+
+.performance-panel-toggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.performance-panel-content {
+    display: block;
+}
+
+.performance-panel.collapsed .performance-panel-content {
+    display: none;
+}
+
+.performance-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 12px;
+}
+
+.performance-stat-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 11px;
+}
+
+.performance-stat-value {
+    color: #00ff88;
+    font-weight: 700;
+    font-size: 12px;
+}
+
+.performance-stat-value.warning {
+    color: #ffa500;
+}
+
+.performance-stat-value.critical {
+    color: #ff4444;
+}
+
+.performance-chart {
+    width: 100%;
+    height: 40px;
+    margin-top: 8px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.ui-control-group {
+    margin-bottom: 12px;
+}
+
+.ui-control-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.ui-control-value {
+    color: #4facfe;
+    font-weight: 700;
+}
+
+.ui-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    appearance: none;
+}
+
+.ui-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    cursor: pointer;
+}
+
+.ui-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    cursor: pointer;
+    border: none;
+}
+
+.ui-button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ui-button.secondary {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ui-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.ui-button-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.stat-card {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.stat-card-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #667eea;
+}
+
+.stat-card-label {
+    font-size: 12px;
+    color: #666;
+}

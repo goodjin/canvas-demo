@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Demo 展示</title>
+    <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="./styles/ui-components.css">
+</head>
+<body>
+    <header class="hero">
+        <nav class="hero-nav">
+            <div class="brand">Web Graphics Showcase</div>
+            <div class="hero-links">
+                <a href="#canvas-demos">Canvas</a>
+                <a href="#svg-demos">SVG</a>
+                <a href="#webgl-demos">WebGL</a>
+            </div>
+        </nav>
+        <div class="hero-content">
+            <h1>专业级 Web 图形技术展示</h1>
+            <p>从 Canvas 2D 到 SVG 矢量与 WebGL 3D，全链路视觉能力与性能范例</p>
+            <div class="hero-actions">
+                <a class="cta primary" href="#webgl-demos">体验 WebGL 旗舰</a>
+                <a class="cta" href="#canvas-demos">浏览全部示例</a>
+            </div>
+        </div>
+        <div class="hero-grid">
+            <div class="preview-card canvas">
+                <canvas class="preview-image" id="preview-canvas-canvas" width="360" height="180" role="img" aria-label="Canvas 动态预览"></canvas>
+                <div class="preview-title">Canvas 视觉系统</div>
+                <div class="preview-desc">粒子、流体、光追与实时特效</div>
+            </div>
+            <div class="preview-card svg">
+                <svg class="preview-image preview-svg" id="preview-svg" viewBox="0 0 360 180" role="img" aria-label="SVG 动态预览">
+                    <defs>
+                        <linearGradient id="preview-svg-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="rgba(255,255,255,0.35)" />
+                            <stop offset="100%" stop-color="rgba(255,255,255,0.05)" />
+                        </linearGradient>
+                    </defs>
+                    <rect class="preview-svg-bg" x="8" y="8" width="344" height="164" rx="16" fill="url(#preview-svg-gradient)" />
+                    <path class="preview-svg-path" d="M20 130 C 80 70, 140 150, 200 110 S 320 130, 340 80" />
+                    <circle class="preview-svg-ring" cx="90" cy="70" r="28" />
+                    <circle class="preview-svg-ring secondary" cx="240" cy="95" r="36" />
+                    <circle class="preview-svg-dot" cx="20" cy="130" r="4" />
+                </svg>
+                <div class="preview-title">SVG 交互与动画</div>
+                <div class="preview-desc">路径变形、图表、生成艺术</div>
+            </div>
+            <div class="preview-card webgl">
+                <canvas class="preview-image" id="preview-canvas-webgl" width="360" height="180" role="img" aria-label="WebGL 动态预览"></canvas>
+                <div class="preview-title">WebGL 3D 渲染</div>
+                <div class="preview-desc">地形、粒子、PBR 与后期处理</div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-stats">
+        <div class="stats-card">
+            <div class="stats-value">32</div>
+            <div class="stats-label">高质量示例</div>
+        </div>
+        <div class="stats-card">
+            <div class="stats-value">3</div>
+            <div class="stats-label">核心技术栈</div>
+        </div>
+        <div class="stats-card">
+            <div class="stats-value">60FPS+</div>
+            <div class="stats-label">实时渲染目标</div>
+        </div>
+        <div class="stats-card">
+            <div class="stats-value">100% Web</div>
+            <div class="stats-label">浏览器直达</div>
+        </div>
+    </section>
+
+    <section id="canvas-demos" style="margin-bottom: 60px;">
+        <h2 style="text-align: center; font-size: 2.5em; margin-bottom: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            🎨 Canvas Demos (16个)
+        </h2>
+        <main class="demo-grid">
+        <a href="./demos/01-particles/" class="demo-card">
+            <div class="card-icon">✨</div>
+            <h3>粒子动画系统</h3>
+            <p>展示粒子物理、碰撞检测和动画循环</p>
+        </a>
+
+        <a href="./demos/02-image-processor/" class="demo-card">
+            <div class="card-icon">🖼️</div>
+            <h3>图像处理工具</h3>
+            <p>像素操作、滤镜效果和图像变换</p>
+        </a>
+
+        <a href="./demos/03-drawing-board/" class="demo-card">
+            <div class="card-icon">🎨</div>
+            <h3>绘图板应用</h3>
+            <p>路径绘制、颜色选择和画笔控制</p>
+        </a>
+
+        <a href="./demos/04-clock/" class="demo-card">
+            <div class="card-icon">🕐</div>
+            <h3>动态时钟</h3>
+            <p>图形绘制、变换和实时动画</p>
+        </a>
+
+        <a href="./demos/05-physics-engine/" class="demo-card">
+            <div class="card-icon">⚙️</div>
+            <h3>物理引擎模拟</h3>
+            <p>布料模拟、弹簧系统、约束求解</p>
+        </a>
+
+        <a href="./demos/06-3d-cube/" class="demo-card">
+            <div class="card-icon">🧊</div>
+            <h3>3D 旋转立方体</h3>
+            <p>伪3D投影、矩阵变换、光照效果</p>
+        </a>
+
+        <a href="./demos/07-fire-effect/" class="demo-card">
+            <div class="card-icon">🔥</div>
+            <h3>火焰与烟雾特效</h3>
+            <p>高级粒子系统、颜色渐变、透明混合</p>
+        </a>
+
+        <a href="./demos/08-fluid-simulation/" class="demo-card">
+            <div class="card-icon">💧</div>
+            <h3>流体模拟器</h3>
+            <p>Navier-Stokes方程、密度扩散、速度场</p>
+        </a>
+
+        <a href="./demos/09-raytracer/" class="demo-card">
+            <div class="card-icon">🌟</div>
+            <h3>光线追踪渲染器</h3>
+            <p>Ray Tracing、反射、折射、全局光照</p>
+        </a>
+
+        <a href="./demos/10-fractal/" class="demo-card">
+            <div class="card-icon">🌀</div>
+            <h3>分形生成器</h3>
+            <p>Mandelbrot Set、Julia Set、无限缩放</p>
+        </a>
+
+        <a href="./demos/11-neural-network/" class="demo-card">
+            <div class="card-icon">🧠</div>
+            <h3>神经网络可视化</h3>
+            <p>反向传播、梯度下降、实时训练</p>
+        </a>
+
+        <a href="./demos/12-audio-visualizer/" class="demo-card">
+            <div class="card-icon">🎵</div>
+            <h3>音频频谱可视化</h3>
+            <p>FFT分析、实时频谱、Web Audio API</p>
+        </a>
+
+        <a href="./demos/13-voxel-pathtracer/" class="demo-card" style="grid-column: span 2; background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(0, 102, 255, 0.1) 100%); border: 2px solid rgba(0, 217, 255, 0.3);">
+            <div class="card-icon" style="font-size: 60px;">🎨</div>
+            <h3 style="color: #00d9ff; font-size: 24px;">体素路径追踪引擎 ⭐</h3>
+            <p style="font-size: 15px;">Path Tracing | Monte Carlo GI | Voxel Ray Marching | CPU 纯 JS 实现</p>
+        </a>
+
+        <a href="./demos/14-gpu-pathtracer/" class="demo-card" style="grid-column: span 2; background: linear-gradient(135deg, rgba(255, 0, 255, 0.15) 0%, rgba(0, 255, 255, 0.15) 100%); border: 3px solid; border-image: linear-gradient(135deg, #ff00ff, #00ffff) 1; box-shadow: 0 0 30px rgba(255, 0, 255, 0.5);">
+            <div class="card-icon" style="font-size: 70px; animation: glow 2s ease-in-out infinite;">⚡</div>
+            <h3 style="background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 26px;">GPU 路径追踪器 🚀⚡</h3>
+            <p style="font-size: 16px; color: #fff;">WebGL 2.0 | Real-time Path Tracing | 60+ FPS | 数千万光线/秒 | 顶尖技术</p>
+        </a>
+
+        <a href="./demos/15-volumetric-clouds/" class="demo-card" style="grid-column: span 3; background: linear-gradient(135deg, rgba(135, 206, 235, 0.2) 0%, rgba(255, 215, 0, 0.2) 50%, rgba(255, 107, 107, 0.2) 100%); border: 4px solid; border-image: linear-gradient(135deg, #87ceeb, #ffd700, #ff6b6b) 1; box-shadow: 0 0 50px rgba(135, 206, 235, 0.8), inset 0 0 30px rgba(255, 215, 0, 0.3); position: relative; overflow: hidden;">
+            <div class="card-icon" style="font-size: 90px; animation: rainbow 3s ease-in-out infinite, float 3s ease-in-out infinite;">☁️</div>
+            <h3 style="background: linear-gradient(135deg, #87ceeb 0%, #ffffff 30%, #ffd700 60%, #ff6b6b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 32px; text-shadow: 0 0 30px rgba(255, 255, 255, 0.8); letter-spacing: 2px;">体积云渲染引擎 👑☁️🌟</h3>
+            <p style="font-size: 18px; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); line-height: 1.6;">Volumetric Ray Marching | Physically-Based Atmosphere | Weather Simulation | God Rays<br>Beer-Lambert Law | Henyey-Greenstein | Mie Scattering | 终极杀手级应用 | 无人能敌</p>
+            <div style="position: absolute; top: 10px; right: 10px; background: linear-gradient(135deg, #ff6b6b, #ffd93d, #6bcf7f); padding: 8px 20px; border-radius: 20px; font-weight: bold; font-size: 14px; animation: rainbow 3s ease-in-out infinite, pulse 2s ease-in-out infinite;">ULTIMATE LEVEL 🏆</div>
+        </a>
+
+        <a href="./demos/16-camera-beautify/" class="demo-card" style="grid-column: span 2; background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%); border: 3px solid; border-image: linear-gradient(135deg, #667eea, #764ba2) 1; box-shadow: 0 0 25px rgba(102, 126, 234, 0.6);">
+            <div class="card-icon" style="font-size: 65px; animation: float 2.5s ease-in-out infinite;">📹</div>
+            <h3 style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 24px;">实时摄像头美化增强器 ✨</h3>
+            <p style="font-size: 15px; color: #333; line-height: 1.5;">Real-time Video Enhancement | AI Beautification | HDR Processing<br>磨皮 | 细节增强 | 光线优化 | 实时降噪 | 实用工具</p>
+        </a>
+        </main>
+    </section>
+
+    <section id="svg-demos" style="margin-bottom: 60px;">
+        <h2 style="text-align: center; font-size: 2.5em; margin-bottom: 30px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            🎭 SVG Demos (8个)
+        </h2>
+        <main class="demo-grid">
+            <a href="./svg-demos/01-animated-logo/" class="demo-card">
+                <div class="card-icon">🎨</div>
+                <h3>动画 Logo</h3>
+                <p>路径动画、形状变形、滤镜效果、交互动画</p>
+            </a>
+
+            <a href="./svg-demos/02-interactive-chart/" class="demo-card">
+                <div class="card-icon">📊</div>
+                <h3>交互式图表</h3>
+                <p>柱状图、折线图、饼图、雷达图 | 数据可视化</p>
+            </a>
+
+            <a href="./svg-demos/03-svg-filter-effects/" class="demo-card">
+                <div class="card-icon">✨</div>
+                <h3>滤镜效果</h3>
+                <p>模糊、阴影、发光、扭曲、光照、颜色矩阵</p>
+            </a>
+
+            <a href="./svg-demos/04-morphing-shapes/" class="demo-card">
+                <div class="card-icon">🔄</div>
+                <h3>形状变形</h3>
+                <p>路径插值、平滑过渡、循环动画</p>
+            </a>
+
+            <a href="./svg-demos/05-path-animation/" class="demo-card">
+                <div class="card-icon">🛤️</div>
+                <h3>路径动画</h3>
+                <p>沿路径运动、路径跟随、复杂轨迹</p>
+            </a>
+
+            <a href="./svg-demos/06-data-visualization/" class="demo-card">
+                <div class="card-icon">📈</div>
+                <h3>数据可视化</h3>
+                <p>地图、树状图、桑基图、实时数据流</p>
+            </a>
+
+            <a href="./svg-demos/07-svg-game/" class="demo-card">
+                <div class="card-icon">🎮</div>
+                <h3>SVG 小游戏</h3>
+                <p>碰撞检测、用户输入、游戏循环</p>
+            </a>
+
+            <a href="./svg-demos/08-generative-art/" class="demo-card">
+                <div class="card-icon">🎨</div>
+                <h3>生成艺术</h3>
+                <p>算法艺术、分形图案、对称设计</p>
+            </a>
+        </main>
+    </section>
+
+    <section id="webgl-demos" style="margin-bottom: 60px;">
+        <h2 style="text-align: center; font-size: 2.5em; margin-bottom: 30px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            🎮 WebGL Demos (8个)
+        </h2>
+        <main class="demo-grid">
+            <a href="./webgl-demos/01-3d-model-viewer/" class="demo-card" style="background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%); border: 2px solid rgba(79, 172, 254, 0.3);">
+                <div class="card-icon" style="font-size: 60px;">🎮</div>
+                <h3 style="color: #4facfe;">3D 模型查看器</h3>
+                <p>Phong 光照 | 交互控制 | 多种几何体</p>
+            </a>
+
+            <a href="./webgl-demos/02-terrain-generator/" class="demo-card">
+                <div class="card-icon">🏔️</div>
+                <h3>地形生成器</h3>
+                <p>Perlin 噪声 | 程序化生成 | LOD系统</p>
+            </a>
+
+            <a href="./webgl-demos/03-particle-system/" class="demo-card">
+                <div class="card-icon">✨</div>
+                <h3>粒子系统</h3>
+                <p>GPU 粒子 | 10000+ 粒子 | 实时物理</p>
+            </a>
+
+            <a href="./webgl-demos/04-shader-playground/" class="demo-card">
+                <div class="card-icon">🎨</div>
+                <h3>着色器实验场</h3>
+                <p>实时编辑 | GLSL | 特效预设</p>
+            </a>
+
+            <a href="./webgl-demos/05-water-simulation/" class="demo-card">
+                <div class="card-icon">🌊</div>
+                <h3>水面模拟</h3>
+                <p>反射折射 | Fresnel | 水下焦散</p>
+            </a>
+
+            <a href="./webgl-demos/06-post-processing/" class="demo-card">
+                <div class="card-icon">🖼️</div>
+                <h3>后期处理</h3>
+                <p>HDR | Bloom | SSAO | 色调映射</p>
+            </a>
+
+            <a href="./webgl-demos/07-instancing-demo/" class="demo-card">
+                <div class="card-icon">🚀</div>
+                <h3>实例化渲染</h3>
+                <p>10000+ 对象 | 极致性能 | 批处理</p>
+            </a>
+
+            <a href="./webgl-demos/08-pbr-material/" class="demo-card" style="background: linear-gradient(135deg, rgba(79, 172, 254, 0.1) 0%, rgba(0, 242, 254, 0.1) 100%); border: 2px solid rgba(79, 172, 254, 0.3);">
+                <div class="card-icon" style="font-size: 60px;">💎</div>
+                <h3 style="color: #00f2fe;">PBR 材质</h3>
+                <p>物理渲染 | Cook-Torrance | IBL</p>
+            </a>
+        </main>
+    </section>
+    
+    <style>
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(255, 0, 255, 0.8)); }
+            50% { filter: drop-shadow(0 0 25px rgba(0, 255, 255, 1)); }
+        }
+        @keyframes rainbow {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(360deg); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
+
+    <footer>
+        <p>Canvas API 演示项目 | 2026</p>
+    </footer>
+
+    <script src="./js/ui-components.js"></script>
+    <script>
+        new UIComponents.HelpSystem({
+            shortcuts: [
+                { key: '1/2/3', description: '快速跳转 Canvas / SVG / WebGL 区块' },
+                { key: '← ↑ → ↓', description: '部分交互 Demo 支持方向键操作' }
+            ],
+            tips: [
+                '点击卡片进入示例页面，每个示例均带控制面板与性能监控',
+                '优先体验 WebGL 旗舰示例以感受实时渲染能力',
+                '移动端访问可获得简化交互体验'
+            ]
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '1') location.hash = 'canvas-demos';
+            if (e.key === '2') location.hash = 'svg-demos';
+            if (e.key === '3') location.hash = 'webgl-demos';
+        });
+
+        const setupPreviewCanvas = (canvas) => {
+            const ctx = canvas.getContext('2d');
+            let width = 0;
+            let height = 0;
+            const resize = () => {
+                const rect = canvas.getBoundingClientRect();
+                width = Math.max(1, rect.width);
+                height = Math.max(1, rect.height);
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+            resize();
+            return {
+                ctx,
+                resize,
+                getSize: () => ({ width, height })
+            };
+        };
+
+        const initParticlePreview = (canvas) => {
+            const { ctx, resize, getSize } = setupPreviewCanvas(canvas);
+            let { width, height } = getSize();
+            const particles = [];
+            const count = 24;
+
+            const createParticle = () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: (Math.random() - 0.5) * 0.6,
+                r: 1.5 + Math.random() * 2
+            });
+
+            const resetParticles = () => {
+                particles.length = 0;
+                for (let i = 0; i < count; i++) particles.push(createParticle());
+            };
+
+            resetParticles();
+
+            const onResize = () => {
+                resize();
+                ({ width, height } = getSize());
+                resetParticles();
+            };
+
+            window.addEventListener('resize', onResize);
+
+            const draw = () => {
+                ({ width, height } = getSize());
+                ctx.clearRect(0, 0, width, height);
+
+                const gradient = ctx.createLinearGradient(0, 0, width, height);
+                gradient.addColorStop(0, 'rgba(102, 126, 234, 0.35)');
+                gradient.addColorStop(1, 'rgba(118, 75, 162, 0.1)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+
+                for (const p of particles) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+                }
+
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist2 = dx * dx + dy * dy;
+                        if (dist2 < 4800) {
+                            const alpha = 1 - dist2 / 4800;
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.35})`;
+                            ctx.lineWidth = 1;
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                for (const p of particles) {
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                requestAnimationFrame(draw);
+            };
+
+            draw();
+        };
+
+        const initCubePreview = (canvas) => {
+            const { ctx, resize, getSize } = setupPreviewCanvas(canvas);
+            let { width, height } = getSize();
+            const vertices = [
+                [-1, -1, -1],
+                [1, -1, -1],
+                [1, 1, -1],
+                [-1, 1, -1],
+                [-1, -1, 1],
+                [1, -1, 1],
+                [1, 1, 1],
+                [-1, 1, 1]
+            ];
+            const edges = [
+                [0, 1], [1, 2], [2, 3], [3, 0],
+                [4, 5], [5, 6], [6, 7], [7, 4],
+                [0, 4], [1, 5], [2, 6], [3, 7]
+            ];
+            let angle = 0;
+
+            const onResize = () => {
+                resize();
+                ({ width, height } = getSize());
+            };
+
+            window.addEventListener('resize', onResize);
+
+            const draw = () => {
+                ({ width, height } = getSize());
+                ctx.clearRect(0, 0, width, height);
+
+                const gradient = ctx.createLinearGradient(0, 0, width, height);
+                gradient.addColorStop(0, 'rgba(79, 172, 254, 0.35)');
+                gradient.addColorStop(1, 'rgba(0, 242, 254, 0.1)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, width, height);
+
+                angle += 0.01;
+                const sinY = Math.sin(angle);
+                const cosY = Math.cos(angle);
+                const sinX = Math.sin(angle * 0.7);
+                const cosX = Math.cos(angle * 0.7);
+
+                const projected = vertices.map(([x, y, z]) => {
+                    let dx = x * cosY + z * sinY;
+                    let dz = -x * sinY + z * cosY;
+                    let dy = y * cosX - dz * sinX;
+                    dz = y * sinX + dz * cosX;
+
+                    const depth = dz + 3;
+                    const scale = 0.6 / depth;
+                    const px = width / 2 + dx * width * scale;
+                    const py = height / 2 + dy * height * scale;
+                    return [px, py];
+                });
+
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                edges.forEach(([a, b]) => {
+                    ctx.moveTo(projected[a][0], projected[a][1]);
+                    ctx.lineTo(projected[b][0], projected[b][1]);
+                });
+                ctx.stroke();
+
+                requestAnimationFrame(draw);
+            };
+
+            draw();
+        };
+
+        const previewTargets = [
+            { id: 'preview-canvas-canvas', init: initParticlePreview },
+            { id: 'preview-canvas-webgl', init: initCubePreview }
+        ];
+
+        previewTargets.forEach(({ id, init }) => {
+            const canvas = document.getElementById(id);
+            if (canvas) init(canvas);
+        });
+    </script>
+</body>
+</html>

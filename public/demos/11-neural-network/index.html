@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>神经网络可视化 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>🧠 神经网络训练可视化</h1>
+            <p>反向传播、梯度下降、实时分类演示</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; max-width: 1400px; margin: 0 auto;">
+            <div class="canvas-wrapper">
+                <h3 style="text-align: center; margin-bottom: 1rem;">训练数据与决策边界</h3>
+                <canvas id="dataCanvas"></canvas>
+            </div>
+
+            <div class="canvas-wrapper">
+                <h3 style="text-align: center; margin-bottom: 1rem;">神经网络结构</h3>
+                <canvas id="networkCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="spiral">螺旋数据</button>
+                <button id="circle">环形数据</button>
+                <button id="xor">异或数据</button>
+                <button id="gaussian">高斯分布</button>
+            </div>
+            
+            <div class="control-group">
+                <button id="train">开始训练</button>
+                <button id="pause">暂停</button>
+                <button id="reset">重置网络</button>
+                <button id="clear">清除数据</button>
+            </div>
+
+            <div class="control-group">
+                <label>学习率: <span id="learningRateValue">0.1</span></label>
+                <input type="range" id="learningRate" min="0.01" max="1" step="0.01" value="0.1" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>隐藏层神经元: <span id="hiddenNeuronsValue">8</span></label>
+                <input type="range" id="hiddenNeurons" min="2" max="16" value="8" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <div id="stats" style="font-family: monospace; color: #666; font-size: 14px;">
+                    训练轮次: 0 | 损失: 0.000 | 准确率: 0.0%
+                </div>
+            </div>
+
+            <div class="control-group">
+                <p style="color: #666; font-size: 14px; margin: 0;">
+                    💡 点击左侧画布添加训练数据，Shift+点击添加另一类数据
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./neural-network.js"></script>
+</body>
+</html>

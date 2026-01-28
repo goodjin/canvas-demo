@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+    <title>体素路径追踪引擎 - Voxel Path Tracer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .header {
+            background: rgba(26, 26, 46, 0.95);
+            padding: 15px 25px;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            color: #00d9ff;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .header p {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .canvas-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: #000;
+        }
+
+        canvas {
+            border: 2px solid #00d9ff;
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.3);
+            image-rendering: pixelated;
+            cursor: crosshair;
+        }
+
+        .sidebar {
+            width: 320px;
+            background: rgba(26, 26, 46, 0.95);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: -2px 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .control-group {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 8px;
+            border-left: 3px solid #00d9ff;
+        }
+
+        .control-group h3 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .control {
+            margin-bottom: 15px;
+        }
+
+        .control label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #aaa;
+        }
+
+        .control input[type="range"] {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            outline: none;
+            border-radius: 2px;
+        }
+
+        .control input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 14px;
+            height: 14px;
+            background: #00d9ff;
+            cursor: pointer;
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(0, 217, 255, 0.5);
+        }
+
+        .control select {
+            width: 100%;
+            padding: 8px;
+            background: #1a1a2e;
+            border: 1px solid #333;
+            color: #e0e0e0;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .value-display {
+            float: right;
+            color: #00d9ff;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #00d9ff 0%, #0066ff 100%);
+            border: none;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 13px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 217, 255, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .stats {
+            position: absolute;
+            top: 80px;
+            left: 25px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            z-index: 5;
+        }
+
+        .stats-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .stats-label {
+            color: #888;
+        }
+
+        .stats-value {
+            color: #00d9ff;
+            font-weight: bold;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00d9ff 0%, #0066ff 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .color-btn {
+            width: 100%;
+            height: 35px;
+            border: 2px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+            border-color: #00d9ff;
+        }
+
+        .color-btn.active {
+            border-color: #00d9ff;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .info-box {
+            background: rgba(0, 100, 255, 0.1);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            border-radius: 5px;
+            padding: 10px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #aaa;
+            margin-top: 10px;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #00d9ff;
+            border: 1px solid #00d9ff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 13px;
+            transition: all 0.3s;
+            z-index: 20;
+        }
+
+        .back-btn:hover {
+            background: rgba(0, 217, 255, 0.2);
+            box-shadow: 0 0 15px rgba(0, 217, 255, 0.3);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #00d9ff;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-area">
+            <div class="header">
+                <h1>🎨 体素路径追踪引擎</h1>
+                <p>Voxel Path Tracer - Monte Carlo Global Illumination</p>
+            </div>
+
+            <a href="../../index.html" class="back-btn">← 返回主页</a>
+
+            <div class="stats">
+                <div class="stats-item">
+                    <span class="stats-label">采样数:</span>
+                    <span class="stats-value" id="samples">0</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">渲染时间:</span>
+                    <span class="stats-value" id="render-time">0ms</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">光线数:</span>
+                    <span class="stats-value" id="ray-count">0</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">体素数:</span>
+                    <span class="stats-value" id="voxel-count">0</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">FPS:</span>
+                    <span class="stats-value" id="fps">0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress"></div>
+                </div>
+            </div>
+
+            <div class="canvas-wrapper">
+                <canvas id="canvas"></canvas>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="control-group">
+                <h3>🎬 场景预设</h3>
+                <div class="control">
+                    <select id="scene-select">
+                        <option value="cornell">Cornell Box（康奈尔盒）</option>
+                        <option value="sculpture">抽象雕塑</option>
+                        <option value="temple">神庙</option>
+                        <option value="city">微型城市</option>
+                        <option value="crystal">水晶洞穴</option>
+                    </select>
+                </div>
+                <button id="load-scene">加载场景</button>
+            </div>
+
+            <div class="control-group">
+                <h3>✏️ 编辑工具</h3>
+                <div class="control">
+                    <label>当前颜色</label>
+                    <div class="color-palette">
+                        <div class="color-btn active" style="background: #ff4444;" data-color="#ff4444"></div>
+                        <div class="color-btn" style="background: #44ff44;" data-color="#44ff44"></div>
+                        <div class="color-btn" style="background: #4444ff;" data-color="#4444ff"></div>
+                        <div class="color-btn" style="background: #ffff44;" data-color="#ffff44"></div>
+                        <div class="color-btn" style="background: #ff44ff;" data-color="#ff44ff"></div>
+                        <div class="color-btn" style="background: #44ffff;" data-color="#44ffff"></div>
+                        <div class="color-btn" style="background: #ffffff;" data-color="#ffffff"></div>
+                        <div class="color-btn" style="background: #888888;" data-color="#888888"></div>
+                    </div>
+                </div>
+                <button id="add-voxel">添加体素（点击画布）</button>
+                <button id="remove-voxel">删除体素（点击画布）</button>
+                <button id="clear-scene">清空场景</button>
+            </div>
+
+            <div class="control-group">
+                <h3>🎨 渲染设置</h3>
+                <div class="control">
+                    <label>分辨率 <span class="value-display" id="res-value">400x300</span></label>
+                    <input type="range" id="resolution" min="1" max="4" value="2" step="1">
+                </div>
+                <div class="control">
+                    <label>每帧采样数 <span class="value-display" id="spp-value">1</span></label>
+                    <input type="range" id="samples-per-frame" min="1" max="8" value="1" step="1">
+                </div>
+                <div class="control">
+                    <label>光线弹射次数 <span class="value-display" id="bounces-value">4</span></label>
+                    <input type="range" id="max-bounces" min="1" max="8" value="4" step="1">
+                </div>
+                <div class="control">
+                    <label>天空亮度 <span class="value-display" id="sky-value">0.5</span></label>
+                    <input type="range" id="sky-intensity" min="0" max="2" value="0.5" step="0.1">
+                </div>
+                <button id="restart-render">重新渲染</button>
+            </div>
+
+            <div class="control-group">
+                <h3>📷 相机控制</h3>
+                <div class="control">
+                    <label>旋转角度 <span class="value-display" id="angle-value">45°</span></label>
+                    <input type="range" id="camera-angle" min="0" max="360" value="45" step="5">
+                </div>
+                <div class="control">
+                    <label>俯仰角度 <span class="value-display" id="pitch-value">30°</span></label>
+                    <input type="range" id="camera-pitch" min="-60" max="60" value="30" step="5">
+                </div>
+                <div class="control">
+                    <label>距离 <span class="value-display" id="dist-value">25</span></label>
+                    <input type="range" id="camera-distance" min="15" max="40" value="25" step="1">
+                </div>
+                <div class="control">
+                    <label>
+                        <input type="checkbox" id="auto-rotate"> 自动旋转
+                    </label>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>💡 高级效果</h3>
+                <div class="control">
+                    <label>
+                        <input type="checkbox" id="enable-gi" checked> 全局光照
+                    </label>
+                </div>
+                <div class="control">
+                    <label>
+                        <input type="checkbox" id="enable-ao" checked> 环境光遮蔽
+                    </label>
+                </div>
+                <div class="control">
+                    <label>
+                        <input type="checkbox" id="enable-shadows" checked> 软阴影
+                    </label>
+                </div>
+                <div class="info-box">
+                    💡 提示: 路径追踪需要时间累积。采样数越多，画面越清晰。移动相机后会自动重新渲染。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./voxel-pathtracer.js"></script>
+</body>
+</html>

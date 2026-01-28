@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绘图板应用 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>🎨 绘图板应用</h1>
+            <p>自由绘制、形状工具和颜色选择</p>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>工具:</label>
+                <button id="brush" class="active">画笔</button>
+                <button id="eraser">橡皮擦</button>
+                <button id="line">直线</button>
+                <button id="rectangle">矩形</button>
+                <button id="circle">圆形</button>
+                <button id="fill">填充</button>
+            </div>
+            
+            <div class="control-group">
+                <label>颜色: <input type="color" id="color" value="#667eea"></label>
+                <div style="display: inline-block; margin-left: 1rem;">
+                    <button style="background: #000; width: 30px; height: 30px;" onclick="document.getElementById('color').value='#000000'"></button>
+                    <button style="background: #f00; width: 30px; height: 30px;" onclick="document.getElementById('color').value='#ff0000'"></button>
+                    <button style="background: #0f0; width: 30px; height: 30px;" onclick="document.getElementById('color').value='#00ff00'"></button>
+                    <button style="background: #00f; width: 30px; height: 30px;" onclick="document.getElementById('color').value='#0000ff'"></button>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>线宽: <span id="lineWidthValue">5</span>px</label>
+                <input type="range" id="lineWidth" min="1" max="50" value="5" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <button id="clear">清空画布</button>
+                <button id="undo">撤销</button>
+                <button id="save">保存图片</button>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="drawingCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./drawing-board.js"></script>
+</body>
+</html>

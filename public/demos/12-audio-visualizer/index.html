@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音频可视化 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>🎵 音频频谱可视化器</h1>
+            <p>Web Audio API、FFT分析、实时频谱渲染</p>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="audioCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label>选择音频文件:</label>
+                <input type="file" id="audioFile" accept="audio/*">
+                <button id="useMicrophone">使用麦克风</button>
+            </div>
+
+            <div class="control-group" id="audioControls" style="display: none;">
+                <button id="play">播放</button>
+                <button id="pause">暂停</button>
+                <button id="stop">停止</button>
+                <input type="range" id="volume" min="0" max="100" value="50" style="width: 200px;">
+                <span id="volumeValue">50%</span>
+            </div>
+            
+            <div class="control-group">
+                <button id="bars">频谱条</button>
+                <button id="waveform">波形</button>
+                <button id="circular">环形谱</button>
+                <button id="particles">粒子场</button>
+                <button id="scope">示波器</button>
+            </div>
+
+            <div class="control-group">
+                <label>灵敏度: <span id="sensitivityValue">1.5</span></label>
+                <input type="range" id="sensitivity" min="0.5" max="5" step="0.1" value="1.5" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>平滑度: <span id="smoothingValue">0.8</span></label>
+                <input type="range" id="smoothing" min="0" max="0.99" step="0.01" value="0.8" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="showFps" checked> 显示FPS
+                </label>
+                <label style="margin-left: 1rem;">
+                    <input type="checkbox" id="reactToMusic" checked> 音乐反馈
+                </label>
+            </div>
+
+            <div class="control-group">
+                <div id="audioInfo" style="font-family: monospace; color: #666; font-size: 14px;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./audio-visualizer.js"></script>
+</body>
+</html>

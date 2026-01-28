@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动态时钟 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>🕐 动态时钟</h1>
+            <p>展示图形绘制、坐标变换和实时动画</p>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="clockCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="classic">经典样式</button>
+                <button id="modern">现代样式</button>
+                <button id="minimal">极简样式</button>
+            </div>
+            
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="showNumbers" checked> 显示数字
+                </label>
+                <label style="margin-left: 1rem;">
+                    <input type="checkbox" id="showTicks" checked> 显示刻度
+                </label>
+                <label style="margin-left: 1rem;">
+                    <input type="checkbox" id="showSeconds" checked> 显示秒针
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./clock.js"></script>
+</body>
+</html>

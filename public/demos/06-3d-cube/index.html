@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D 旋转立方体 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>🧊 3D 旋转立方体</h1>
+            <p>伪 3D 投影、矩阵变换、光照效果</p>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="cubeCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="cube">立方体</button>
+                <button id="pyramid">金字塔</button>
+                <button id="sphere">球体</button>
+                <button id="torus">圆环</button>
+            </div>
+            
+            <div class="control-group">
+                <label>X 旋转速度: <span id="rotXValue">0.01</span></label>
+                <input type="range" id="rotX" min="-0.05" max="0.05" step="0.001" value="0.01" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>Y 旋转速度: <span id="rotYValue">0.02</span></label>
+                <input type="range" id="rotY" min="-0.05" max="0.05" step="0.001" value="0.02" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>Z 旋转速度: <span id="rotZValue">0.015</span></label>
+                <input type="range" id="rotZ" min="-0.05" max="0.05" step="0.001" value="0.015" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="wireframe"> 线框模式
+                </label>
+                <label style="margin-left: 1rem;">
+                    <input type="checkbox" id="lighting" checked> 光照效果
+                </label>
+                <label style="margin-left: 1rem;">
+                    <input type="checkbox" id="perspective" checked> 透视投影
+                </label>
+            </div>
+
+            <div class="control-group">
+                <button id="reset">重置旋转</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./3d-cube.js"></script>
+</body>
+</html>

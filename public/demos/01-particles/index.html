@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粒子动画系统 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>✨ 粒子动画系统</h1>
+            <p>展示粒子物理、碰撞检测和流畅动画</p>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="particleCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="addParticles">添加粒子 (+50)</button>
+                <button id="clearParticles">清除所有</button>
+                <button id="toggleGravity">切换重力</button>
+                <button id="toggleConnect">切换连线</button>
+            </div>
+            <div class="control-group">
+                <label>粒子数量: <span id="particleCount">0</span></label>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./particles.js"></script>
+</body>
+</html>

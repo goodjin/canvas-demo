@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分形生成器 - Canvas Demo</title>
+    <link rel="stylesheet" href="../../styles/main.css">
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+</head>
+<body>
+    <div class="demo-container">
+        <a href="../../index.html" class="back-link">← 返回首页</a>
+        
+        <div class="demo-header">
+            <h1>🌀 交互式分形生成器</h1>
+            <p>Mandelbrot Set、Julia Set、复数迭代、无限缩放</p>
+        </div>
+
+        <div class="canvas-wrapper">
+            <canvas id="fractalCanvas"></canvas>
+            <div style="margin-top: 1rem; text-align: center;">
+                <div id="fractalInfo" style="font-family: monospace; color: #666; font-size: 14px;"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <button id="mandelbrot">Mandelbrot 集</button>
+                <button id="julia">Julia 集</button>
+                <button id="burningShip">燃烧的船</button>
+                <button id="tricorn">三角兽</button>
+            </div>
+            
+            <div class="control-group">
+                <label>迭代次数: <span id="iterationsValue">100</span></label>
+                <input type="range" id="iterations" min="50" max="500" step="10" value="100" style="width: 200px;">
+            </div>
+
+            <div class="control-group">
+                <label>色彩方案:</label>
+                <select id="colorScheme" style="padding: 0.5rem; border-radius: 6px;">
+                    <option value="classic">经典</option>
+                    <option value="fire">火焰</option>
+                    <option value="ocean">海洋</option>
+                    <option value="rainbow">彩虹</option>
+                    <option value="psychedelic">迷幻</option>
+                    <option value="grayscale">灰度</option>
+                </select>
+            </div>
+
+            <div class="control-group" id="juliaControls" style="display: none;">
+                <label>Julia 常数 C: </label>
+                <label style="margin-left: 1rem;">实部: <span id="juliaRealValue">-0.7</span></label>
+                <input type="range" id="juliaReal" min="-2" max="2" step="0.01" value="-0.7" style="width: 150px;">
+                <label style="margin-left: 1rem;">虚部: <span id="juliaImagValue">0.27</span></label>
+                <input type="range" id="juliaImag" min="-2" max="2" step="0.01" value="0.27" style="width: 150px;">
+            </div>
+
+            <div class="control-group">
+                <button id="reset">重置视图</button>
+                <button id="zoomIn">放大</button>
+                <button id="zoomOut">缩小</button>
+                <button id="animate">动画模式</button>
+            </div>
+
+            <div class="control-group">
+                <p style="color: #666; font-size: 14px; margin: 0;">
+                    💡 点击画布放大，Shift+点击缩小，拖动平移
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./fractal.js"></script>
+</body>
+</html>

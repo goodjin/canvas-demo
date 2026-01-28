@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGL 3D 模型查看器</title>
+    <link rel="stylesheet" href="../../styles/ui-components.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            overflow: hidden;
+        }
+        #canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+            cursor: grab;
+        }
+        #canvas:active { cursor: grabbing; }
+        .ui-panel {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 300px;
+        }
+        .ui-panel h1 { font-size: 1.5em; margin-bottom: 15px; }
+        .control-group { margin-bottom: 15px; }
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+        }
+        input[type="range"] { width: 100%; }
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px 5px 5px 0;
+            font-size: 0.9em;
+        }
+        button:hover { opacity: 0.9; }
+        .stats {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(0,0,0,0.7);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.9em;
+        }
+        a {
+            color: #667eea;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    
+    <div class="ui-panel">
+        <h1>🎮 3D 模型查看器</h1>
+        <div class="control-group">
+            <label>模型:</label>
+            <button onclick="loadModel('cube')">立方体</button>
+            <button onclick="loadModel('sphere')">球体</button>
+            <button onclick="loadModel('torus')">环面</button>
+        </div>
+        <div class="control-group">
+            <label>旋转速度: <span id="speedValue">1.0</span></label>
+            <input type="range" id="speed" min="0" max="5" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <label>光照强度: <span id="lightValue">1.0</span></label>
+            <input type="range" id="light" min="0" max="2" step="0.1" value="1">
+        </div>
+        <div class="control-group">
+            <button onclick="toggleWireframe()">线框模式</button>
+            <button onclick="toggleAutoRotate()">自动旋转</button>
+        </div>
+        <a href="../../index.html">← 返回主页</a>
+    </div>
+    
+    <div class="stats">
+        <div>FPS: <span id="fps">60</span></div>
+        <div>顶点数: <span id="vertices">0</span></div>
+        <div>三角形: <span id="triangles">0</span></div>
+    </div>
+
+    <script src="../../js/ui-components.js"></script>
+    <script src="./3d-model-viewer.js"></script>
+</body>
+</html>
